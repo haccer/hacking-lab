@@ -819,9 +819,7 @@ user_part() {
       bg $f release $f liamg/traitor "^$f$" raw "$TOOLS/traitor/$f"; done
     bg go        go_
     [ -n "$SERVER" ] || bg burp burp
-    # The AI tools, only the ones that were picked
-    want fourfold && bg fourfold fourfold
-    want cloudflare-audit && bg cloudflare-audit clone $GH/cloudflare/security-audit-skill "$TOOLS/security-audit-skill"
+    # The AI tools, only the ones that were picked. fourfold and Cloudflare's skill need git, so they wait for the packages.
     if want promptfoo || want cloudflare-audit; then ( run node node_; if want promptfoo; then run promptfoo promptfoo; fi ) & fi
     wait ) &
   local downloads=$!
@@ -864,6 +862,8 @@ E
     bg lse           lse
     bg frida-scripts clone $GH/httptoolkit/frida-interception-and-unpinning "$TOOLS/frida-interception-and-unpinning"
     want ghidra-mcp && bg ghidra-mcp ghidra_mcp
+    want fourfold && bg fourfold fourfold
+    want cloudflare-audit && bg cloudflare-audit clone $GH/cloudflare/security-audit-skill "$TOOLS/security-audit-skill"
     bg evil-winrm    gem_tool evil-winrm
     bg java8         java8
     wait; run wpscan gem_tool wpscan
